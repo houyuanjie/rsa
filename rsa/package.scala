@@ -1,8 +1,5 @@
 package rsa
 
-import scala.quoted.*
-import scala.compiletime.*
-
 /** 公钥
   *
   * @param n

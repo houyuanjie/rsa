@@ -6,7 +6,6 @@ import scala.quoted.*
 
 given BigIntFromExpr: FromExpr[BigInt] with
     def unapply(x: Expr[BigInt])(using Quotes): Option[BigInt] =
-        import quotes.reflect.*
         x match
             case '{ BigInt(${ Expr(n) }: Long) }   => Some(BigInt(n))
             case '{ BigInt(${ Expr(n) }: Int) }    => Some(BigInt(n))
