@@ -1,5 +1,8 @@
 package rsa
 
+import scala.quoted.*
+import scala.compiletime.*
+
 /** 公钥
   *
   * @param n
@@ -52,19 +55,11 @@ final case class KeyPair(publicKey: PublicKey, privateKey: PrivateKey)
   * @param e
   *   公钥指数，默认 65537
   * @return
-  *   成功时返回密钥对 KeyPair； 失败时返回错误描述
+  *   KeyPair
   */
-def generate(p: BigInt, q: BigInt, e: BigInt = 65537): Either[String, KeyPair] =
-    if p == q then return Left(s"需要保证 p 和 q 不同: p = ${p}, q = ${q}")
-
-    // 模数（modulus），RSA 的公开部分
-    val n = p * q
-    // Euler's totient φ(n)，用于计算私钥
-    val φ = (p - 1) * (q - 1)
-
-    // e 必须与 φ(n) 互质
-    if e.gcd(φ) != 1 then return Left(s"需要保证 e 和 φ 互质: e = ${e}, φ = ${φ}")
-
-    // 私钥指数， e 的模反
-    val d = e.modInverse(φ)
-    Right(KeyPair(PublicKey(n, e), PrivateKey(n, d)))
+inline def generateInline(
+    inline p: BigInt,
+    inline q: BigInt,
+    inline e: BigInt = 65537
+): KeyPair =
+    ${ meta.generateInlineImpl('p, 'q, 'e) }
