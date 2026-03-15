@@ -1,0 +1,7 @@
+# Scala CLI
+/.bsp/
+/.scala-build/
+
+# Metals IDE
+/.vscode/
+/.metals/
