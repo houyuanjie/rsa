@@ -5,8 +5,8 @@ import rsa.*
 import scala.quoted.*
 
 given BigIntFromExpr: FromExpr[BigInt] with
-    def unapply(x: Expr[BigInt])(using Quotes): Option[BigInt] =
-        x match
+    def unapply(expr: Expr[BigInt])(using Quotes): Option[BigInt] =
+        expr match
             case '{ BigInt(${ Expr(n) }: Long) }   => Some(BigInt(n))
             case '{ BigInt(${ Expr(n) }: Int) }    => Some(BigInt(n))
             case '{ BigInt(${ Expr(s) }: String) } => Some(BigInt(s))

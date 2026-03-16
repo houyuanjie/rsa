@@ -5,3 +5,6 @@
 # Metals IDE
 /.vscode/
 /.metals/
+
+# Intellij
+/.idea/
